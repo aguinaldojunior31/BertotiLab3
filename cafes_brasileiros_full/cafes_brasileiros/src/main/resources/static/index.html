@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Cafés Brasileiros ☕</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Axios via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+<body>
+<div class="page">
+    <header class="header">
+        <div class="header-content">
+            <h1>Cafés Brasileiros ☕</h1>
+            <p>Gerencie uma lista de cafés com sabores e regiões típicas do Brasil.</p>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="panel panel-form">
+            <h2>Cadastrar / Editar Café</h2>
+            <p class="panel-subtitle">
+                Informe o nome e a região do café e clique em <strong>Salvar</strong>.
+            </p>
+
+            <div class="form-grid">
+                <div class="form-field">
+                    <label for="coffeeId">ID (somente leitura)</label>
+                    <input type="text" id="coffeeId" placeholder="Gerado automaticamente ao salvar" readonly>
+                </div>
+
+                <div class="form-field">
+                    <label for="coffeeName">Nome do café</label>
+                    <input type="text" id="coffeeName" placeholder="Ex: Café Nordestino com Rapadura">
+                </div>
+
+                <div class="form-field">
+                    <label for="coffeeRegion">Região</label>
+                    <input type="text" id="coffeeRegion" placeholder="Ex: Nordeste, Sul de Minas, Cerrado Goiano...">
+                </div>
+            </div>
+
+            <div class="button-row">
+                <button id="submitBtn">Salvar</button>
+                <button id="clearBtn" class="btn-secondary">Limpar</button>
+            </div>
+        </section>
+
+        <section class="panel panel-list">
+            <div class="panel-header">
+                <div class="panel-header-text">
+                    <h2>Cafés cadastrados</h2>
+                    <p class="panel-subtitle">
+                        Filtre por nome ou região, e utilize os botões para editar ou excluir.
+                    </p>
+                </div>
+                <div class="filter-box">
+                    <input type="text" id="filterInput" placeholder="Filtrar por nome ou região...">
+                </div>
+            </div>
+
+            <ul id="coffeeList" class="coffee-list">
+                <!-- itens preenchidos via JS -->
+            </ul>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <small>Lab REST • Cafés Brasileiros • Spring Boot + Frontend estático</small>
+    </footer>
+</div>
+
+<script src="index.js"></script>
+</body>
+</html>
